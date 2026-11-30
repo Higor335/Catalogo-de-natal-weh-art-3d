@@ -150,6 +150,14 @@ function renderDetail(product) {
       </header>
       <section class="gallery" aria-label="Galeria de ${product.title}">
         <figure class="main-photo"><img id="active-photo" src="${product.media}/foto-1.webp" alt="${product.photos[0]}"></figure>
+        ${product.chooseColor ? `<figure id="color-preview" class="color-preview" hidden>
+          <div id="preview-images" class="preview-images"></div>
+          <figcaption>Prévia da cor. O tom final pode variar conforme o filamento ou o acabamento.</figcaption>
+        </figure>
+        <div class="gallery-switch" role="group" aria-label="Visualização do produto">
+          <button type="button" data-gallery="preview" aria-pressed="false">Prévia da cor</button>
+          <button type="button" data-gallery="photo" aria-pressed="true">Foto do catálogo</button>
+        </div>` : ''}
         ${product.photos.length > 1 ? `<div class="thumbs" role="group" aria-label="Fotos do produto">
           ${product.photos.map((alt, index) => `<button type="button" data-photo="${index}" aria-label="${alt}" aria-pressed="${index === 0}"><img src="${product.media}/foto-${index + 1}.webp" alt=""></button>`).join('')}
         </div>` : ''}
@@ -166,7 +174,7 @@ function renderDetail(product) {
           </fieldset>
           ${product.pack ? `<label class="config-field">Quantidade de renas
             <select name="pack"><option value="1">1 rena</option><option value="2">2 renas · 8% de desconto</option><option value="3">3 renas · 12% de desconto</option></select></label>` : ''}
-          ${product.chooseColor ? '<div id="color-options" class="color-options"></div>' : ''}
+          ${product.chooseColor ? '<div id="color-options" class="color-options"></div><button type="button" class="preview-jump details-link">Ver prévia da cor</button>' : ''}
           <div class="product-order">
             <p class="option-summary"><span>Valor da opção</span><strong id="option-total" aria-live="polite"></strong></p>
             <button type="submit" class="button primary">Adicionar ao carrinho</button>
@@ -178,23 +186,54 @@ function renderDetail(product) {
     </div>`;
   const form = $('piece-form');
   const getVariant = () => product.sizes.find(option => option.label === form.elements.size.value);
-  function configure() {
+  function showGallery(mode) {
+    const preview = mode === 'preview';
+    $('color-preview').hidden = !preview;
+    $('active-photo').closest('figure').hidden = preview;
+    detail.querySelectorAll('[data-gallery]').forEach(button =>
+      button.setAttribute('aria-pressed', String(button.dataset.gallery === mode)));
+  }
+
+  function configure(colorChanged = false) {
     const variant = getVariant();
     const pack = Number(form.elements.pack?.value ?? 1);
     $('option-total').textContent = money(linePrice(variant, pack));
     if (!product.chooseColor) return;
     const choices = $('color-options');
     const old = [...choices.querySelectorAll('select')].map(select => select.value);
-    const count = variant.label === 'Coleção' ? 3 : pack;
-    if (old.length === count) return;
-    choices.innerHTML = Array.from({length: count}, (_, index) => {
-      const label = variant.label === 'Coleção' ? 'Cor · ' + product.sizes[index].cm + ' cm'
-        : count === 1 ? 'Cor' : 'Cor da rena ' + (index + 1);
-      return `<label class="config-field">${label}<select name="color">
-        ${COLORS.map(color => `<option ${old[index] === color ? 'selected' : ''}>${color}</option>`).join('')}</select></label>`;
+    const collection = variant.label === 'Coleção';
+    const count = collection ? 3 : pack;
+    if (old.length !== count) {
+      choices.innerHTML = Array.from({length: count}, (_, index) => {
+        const label = collection ? 'Cor · ' + product.sizes[index].cm + ' cm'
+          : count === 1 ? 'Cor' : 'Cor da rena ' + (index + 1);
+        return `<label class="config-field">${label}<select name="color">
+          ${COLORS.map(color => `<option ${old[index] === color ? 'selected' : ''}>${color}</option>`).join('')}</select></label>`;
+      }).join('');
+    }
+    const colors = [...choices.querySelectorAll('select')].map(select => select.value);
+    const previews = $('preview-images');
+    previews.classList.toggle('preview-kit', count > 1);
+    previews.innerHTML = colors.map((color, index) => {
+      const label = count === 1 ? color
+        : collection ? product.sizes[index].cm + ' cm · ' + color
+        : 'Rena ' + (index + 1) + ' · ' + color;
+      return `<div><img class="color-render" width="620" height="620" src="${product.media}/cores/${color.toLowerCase()}.webp"
+        alt="${product.title}, prévia em ${color.toLowerCase()}">
+        <p>${label}</p></div>`;
     }).join('');
+    if (colorChanged) showGallery('preview');
   }
-  form.addEventListener('change', configure);
+
+  if (product.chooseColor) {
+    detail.querySelectorAll('[data-gallery]').forEach(button => button.addEventListener('click', () => showGallery(button.dataset.gallery)));
+    detail.querySelector('.preview-jump').addEventListener('click', () => {
+      showGallery('preview');
+      $('color-preview').scrollIntoView({block: 'nearest'});
+      detail.querySelector('[data-gallery="preview"]').focus({preventScroll: true});
+    });
+  }
+  form.addEventListener('change', event => configure(event.target.name === 'color' || event.target.name === 'pack' || event.target.name === 'size'));
   configure();
   form.addEventListener('submit', event => {
     event.preventDefault();
