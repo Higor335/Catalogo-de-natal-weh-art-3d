@@ -134,7 +134,7 @@ function renderCatalog() {
         <p class="eyebrow">${product.type}</p>
         <h3>${product.title}</h3>
         <p class="card-cost">A partir de <strong>${money(Math.min(...product.sizes.map(size => size.cents)))}</strong></p>
-        <a class="button outline card-link" href="#modelo/${product.id}">Ver tamanhos e detalhes</a>
+        <a class="button outline card-link" href="#modelo/${product.id}">Ver detalhes</a>
       </div>
     </article>`).join('') || '<p class="empty-results">Nenhum decorativo encontrado. Tente outro nome ou categoria.</p>';
 }
