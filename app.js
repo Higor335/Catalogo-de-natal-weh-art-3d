@@ -306,15 +306,15 @@ $('checkout').addEventListener('click', () => {
   if (!current.count) return;
   const note = $('order-note').value.trim();
   const lines = current.lines.map(item =>
-    '• ' + item.quantity + ' × ' + item.product.title + ' — ' + lineDetails(item) + ' — ' + money(item.cents * item.quantity));
+    '* ' + item.quantity + ' × ' + item.product.title + ' — ' + lineDetails(item) + ' — ' + money(item.cents * item.quantity));
   const message = [
     'Olá! Gostaria de encomendar estas peças físicas do catálogo de Natal da WehART:',
-    '', ...lines, '', 'Itens: ' + current.count,
+    '', lines.join('\n\n'), '', '',
     'Subtotal: ' + money(current.subtotal),
     'Desconto: ' + current.percent + '% (' + money(current.discount) + ')',
-    'Total estimado das peças: ' + money(current.total),
+    'Total das decorações: ' + money(current.total),
     ...(note ? ['Cores e personalização: ' + note] : []),
-    '', 'Podemos combinar o prazo, o acabamento e o frete?'
+    '', 'Podemos combinar o prazo?'
   ].join('\n');
   window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
 });
