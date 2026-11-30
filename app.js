@@ -2,7 +2,9 @@
 
 const PHONE = '5567998325268';
 const KEY = 'wehart-decorativos-cart-v1';
-const TIERS = [[8, 12], [5, 9], [3, 5]];
+const TIERS = [[8, 15], [5, 11], [3, 7]];
+const COLORS = ['Branco', 'Preto', 'Bege', 'Marrom', 'Vermelho', 'Verde', 'Azul', 'Amarelo'];
+const PACK_DISCOUNTS = [0, 0, 8, 12];
 const products = new Map(PRODUCTS.map(product => [product.id, product]));
 const $ = id => document.getElementById(id);
 const grid = $('product-grid');
@@ -10,16 +12,28 @@ const detail = $('detail-view');
 const cart = $('cart');
 const money = cents => (cents / 100).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
 const countLabel = n => n + (n === 1 ? ' peça' : ' peças');
-const lineKey = (id, size) => id + ':' + size;
+const lineKey = ({id, size, pack, colors}) => [id, size, pack, ...colors].join(':');
+const measure = variant => variant.detail ?? variant.cm + ' cm';
+const titleOf = variant => variant.label + ' · ' + measure(variant);
+const packPrice = (unit, pack) => Math.round(unit * pack * (100 - PACK_DISCOUNTS[pack]) / 100);
+
+function linePrice(variant, pack) {
+  return variant.fixed ? variant.cents : packPrice(variant.cents, pack);
+}
 
 function restore(raw) {
   try {
     const entries = JSON.parse(raw);
     if (!Array.isArray(entries)) return [];
-    return entries.filter(({id, size, quantity}) => {
+    return entries.flatMap(({id, size, quantity, pack = 1, colors = []}) => {
       const product = products.get(id);
-      return product && product.sizes.some(option => option.label === size)
-        && Number.isInteger(quantity) && quantity > 0 && quantity <= 99;
+      if (!product?.sizes.some(option => option.label === size)
+        || !Number.isInteger(quantity) || quantity < 1 || quantity > 99
+        || !Number.isInteger(pack) || pack < 1 || pack > (product.pack ? 3 : 1)) return [];
+      const colorCount = product.chooseColor ? (size === 'Coleção' ? 3 : pack) : 0;
+      const palette = Array.isArray(colors) && colors.length === colorCount && colors.every(color => COLORS.includes(color))
+        ? colors : Array(colorCount).fill('Branco');
+      return [{id, size, quantity, pack, colors: palette}];
     });
   } catch {
     return [];
@@ -37,13 +51,22 @@ function save(message) {
 function order() {
   const lines = selected.map(item => {
     const product = products.get(item.id);
-    return {...item, product, variant: product.sizes.find(size => size.label === item.size)};
+    const variant = product.sizes.find(size => size.label === item.size);
+    return {...item, product, variant, cents: linePrice(variant, item.pack)};
   });
   const count = lines.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = lines.reduce((sum, item) => sum + item.quantity * item.variant.cents, 0);
-  const percent = TIERS.find(([minimum]) => count >= minimum)?.[1] ?? 0;
-  const discount = Math.round(subtotal * percent / 100);
-  return {lines, count, subtotal, percent, discount, total: subtotal - discount};
+  const subtotal = lines.reduce((sum, item) => sum + item.quantity * item.cents, 0);
+  const eligible = lines.filter(item => !item.variant.fixed && item.pack === 1);
+  const qualifying = eligible.reduce((sum, item) => sum + item.quantity, 0);
+  const percent = TIERS.find(([minimum]) => qualifying >= minimum)?.[1] ?? 0;
+  const eligibleSubtotal = eligible.reduce((sum, item) => sum + item.quantity * item.cents, 0);
+  const discount = Math.round(eligibleSubtotal * percent / 100);
+  return {lines, count, qualifying, subtotal, percent, discount, total: subtotal - discount};
+}
+
+function lineDetails({variant, pack, colors}) {
+  return [titleOf(variant), ...(pack > 1 ? [pack + ' renas no kit'] : []),
+    ...(colors.length ? ['Cores: ' + colors.join(', ')] : [])].join(' · ');
 }
 
 function redrawCart() {
@@ -53,29 +76,30 @@ function redrawCart() {
   $('floating-cart').hidden = !current.count;
   $('floating-cart').setAttribute('aria-label', 'Abrir carrinho, ' + countLabel(current.count));
   $('drawer-count').textContent = countLabel(current.count);
-  $('cart-items').innerHTML = current.lines.map(({product, variant, quantity}) => {
-    const key = lineKey(product.id, variant.label);
+  $('cart-items').innerHTML = current.lines.map(item => {
+    const {product, variant, quantity, cents} = item;
+    const key = lineKey(item);
     return `<li>
       <img src="${product.media}/capa.webp" alt="" width="52" height="52">
-      <div><p>${product.title}</p><small>${variant.label} · ${variant.cm} cm · ${money(variant.cents)} por peça</small>
+      <div><p>${product.title}</p><small>${lineDetails(item)} · ${money(cents)} por opção</small>
       <div class="stepper"><button type="button" class="button outline" data-change="-1" data-line="${key}" aria-label="Diminuir ${product.title}, tamanho ${variant.label}">−</button>
       <output aria-label="Quantidade">${quantity}</output>
       <button type="button" class="button outline" data-change="1" data-line="${key}" aria-label="Aumentar ${product.title}, tamanho ${variant.label}" ${quantity === 99 ? 'disabled' : ''}>+</button></div></div>
       <button class="button outline close" type="button" data-change="remove" data-line="${key}" aria-label="Remover ${product.title}, tamanho ${variant.label}">×</button>
     </li>`;
   }).join('');
-  const next = [...TIERS].reverse().find(([minimum]) => current.count < minimum);
+  const next = [...TIERS].reverse().find(([minimum]) => current.qualifying < minimum);
   $('cart-subtotal').textContent = money(current.subtotal);
   $('cart-savings').hidden = !current.discount;
   $('cart-discount-label').textContent = 'Desconto do kit (' + current.percent + '%)';
   $('cart-discount').textContent = '− ' + money(current.discount);
   const savings = current.discount ? 'Você já economiza ' + money(current.discount) + '. ' : '';
-  const missing = next ? next[0] - current.count : 0;
+  const missing = next ? next[0] - current.qualifying : 0;
   $('cart-price-note').textContent = current.count
     ? savings + (next
-      ? (missing === 1 ? 'Mais 1 peça libera ' : 'Mais ' + countLabel(missing) + ' liberam ') + next[1] + '% no total das peças.'
+      ? (missing === 1 ? 'Mais 1 peça elegível libera ' : 'Mais ' + countLabel(missing) + ' elegíveis liberam ') + next[1] + '% nas peças elegíveis.'
       : 'Você atingiu o maior desconto do kit!')
-    : 'Escolha seus decorativos. A partir de 3 peças, o total ganha 5% de desconto.';
+    : 'Escolha seus decorativos. A partir de 3 peças elegíveis, o desconto é de ' + TIERS.at(-1)[1] + '%.';
   $('cart-total').textContent = money(current.total);
   $('checkout').disabled = !current.count;
 }
@@ -109,7 +133,7 @@ function renderCatalog() {
       <div class="card-content">
         <p class="eyebrow">${product.type}</p>
         <h3>${product.title}</h3>
-        <p class="card-cost">A partir de <strong>${money(product.sizes[0].cents)}</strong></p>
+        <p class="card-cost">A partir de <strong>${money(Math.min(...product.sizes.map(size => size.cents)))}</strong></p>
         <a class="button outline card-link" href="#modelo/${product.id}">Ver tamanhos e detalhes</a>
       </div>
     </article>`).join('') || '<p class="empty-results">Nenhum decorativo encontrado. Tente outro nome ou categoria.</p>';
@@ -132,12 +156,16 @@ function renderDetail(product) {
         <p class="digital">Peça física impressa em PLA. Altura aproximada da peça ou do elemento mais alto do conjunto.</p>
         <form id="piece-form">
           <fieldset>
-            <legend>Escolha o tamanho</legend>
+            <legend>${product.optionTitle ?? 'Escolha o tamanho'}</legend>
             <div class="sizes">${product.sizes.map((size, index) => `
               <label><input type="radio" name="size" value="${size.label}" ${index === 0 ? 'checked' : ''}>
-              <span><strong>${size.label} · ${size.cm} cm</strong><small>${money(size.cents)}</small></span></label>`).join('')}</div>
+              <span><strong>${titleOf(size)}</strong><small>${money(size.cents)}</small>
+              ${size.compare ? `<small class="variant-saving">Economize ${Math.round(100 * (size.compare - size.cents) / size.compare)}%</small>` : ''}</span></label>`).join('')}</div>
           </fieldset>
-          <div class="detail-actions"><button type="submit" class="button primary">Adicionar ao carrinho</button></div>
+          ${product.pack ? `<label class="config-field">Quantidade de renas
+            <select name="pack"><option value="1">1 rena</option><option value="2">2 renas · 8% de desconto</option><option value="3">3 renas · 12% de desconto</option></select></label>` : ''}
+          ${product.chooseColor ? '<div id="color-options" class="color-options"></div>' : ''}
+          <div class="detail-actions"><button type="submit" class="button primary">Adicionar · <span id="option-total"></span></button></div>
           <p>As fotos ilustram as formas e as cores. A pintura e os detalhes são combinados no pedido.</p>
         </form>
         ${product.hasVideo === false ? '' : `<section class="video-block" aria-labelledby="video-title">
@@ -146,11 +174,32 @@ function renderDetail(product) {
         </section>`}
       </div>
     </div>`;
-  $('piece-form').addEventListener('submit', event => {
+  const form = $('piece-form');
+  const getVariant = () => product.sizes.find(option => option.label === form.elements.size.value);
+  function configure() {
+    const variant = getVariant();
+    const pack = Number(form.elements.pack?.value ?? 1);
+    $('option-total').textContent = money(linePrice(variant, pack));
+    if (!product.chooseColor) return;
+    const choices = $('color-options');
+    const old = [...choices.querySelectorAll('select')].map(select => select.value);
+    const count = variant.label === 'Coleção' ? 3 : pack;
+    if (old.length === count) return;
+    choices.innerHTML = Array.from({length: count}, (_, index) => {
+      const label = variant.label === 'Coleção' ? 'Cor · ' + product.sizes[index].cm + ' cm'
+        : count === 1 ? 'Cor' : 'Cor da rena ' + (index + 1);
+      return `<label class="config-field">${label}<select name="color">
+        ${COLORS.map(color => `<option ${old[index] === color ? 'selected' : ''}>${color}</option>`).join('')}</select></label>`;
+    }).join('');
+  }
+  form.addEventListener('change', configure);
+  configure();
+  form.addEventListener('submit', event => {
     event.preventDefault();
-    const size = new FormData(event.currentTarget).get('size');
-    const existing = selected.find(item => item.id === product.id && item.size === size);
-    if (!existing) selected.push({id: product.id, size, quantity: 1});
+    const fields = new FormData(form);
+    const item = {id: product.id, size: getVariant().label, pack: Number(fields.get('pack') ?? 1), colors: fields.getAll('color')};
+    const existing = selected.find(line => lineKey(line) === lineKey(item));
+    if (!existing) selected.push({...item, quantity: 1});
     else if (existing.quantity < 99) existing.quantity++;
     save('Carrinho atualizado.');
     showCart();
@@ -200,7 +249,7 @@ cart.addEventListener('click', event => {
 $('cart-items').addEventListener('click', event => {
   const button = event.target.closest('[data-change]');
   if (!button) return;
-  const item = selected.find(line => lineKey(line.id, line.size) === button.dataset.line);
+  const item = selected.find(line => lineKey(line) === button.dataset.line);
   if (!item) return;
   if (button.dataset.change === 'remove') item.quantity = 0;
   else item.quantity = Math.min(99, item.quantity + Number(button.dataset.change));
@@ -215,11 +264,11 @@ $('checkout').addEventListener('click', () => {
   const current = order();
   if (!current.count) return;
   const note = $('order-note').value.trim();
-  const lines = current.lines.map(({product, variant, quantity}) =>
-    '• ' + quantity + ' × ' + product.title + ' — ' + variant.label + ' (' + variant.cm + ' cm) — ' + money(variant.cents * quantity));
+  const lines = current.lines.map(item =>
+    '• ' + item.quantity + ' × ' + item.product.title + ' — ' + lineDetails(item) + ' — ' + money(item.cents * item.quantity));
   const message = [
     'Olá! Gostaria de encomendar estas peças físicas do catálogo de Natal da WehART:',
-    '', ...lines, '', 'Quantidade: ' + countLabel(current.count),
+    '', ...lines, '', 'Itens: ' + current.count,
     'Subtotal: ' + money(current.subtotal),
     'Desconto: ' + current.percent + '% (' + money(current.discount) + ')',
     'Total estimado das peças: ' + money(current.total),
@@ -236,7 +285,7 @@ window.addEventListener('storage', event => {
   redrawCart();
 });
 $('discount-terms').innerHTML = [...TIERS].reverse().map(([minimum, percent]) => `
-  <li><span>A partir de ${minimum} peças</span><strong>${percent}%</strong><span>de desconto</span></li>`).join('');
+  <li><span>A partir de ${minimum} peças elegíveis</span><strong>${percent}%</strong><span>de desconto</span></li>`).join('');
 $('categories').innerHTML = groups.map(group =>
   `<button type="button" aria-pressed="${group === activeGroup}">${group}</button>`).join('');
 $('categories').addEventListener('click', event => {

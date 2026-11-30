@@ -229,3 +229,9 @@ progress { width: 100%; height: .55rem; accent-color: var(--pine); }
   .kit-tiers li { font-size: .875rem; line-height: 1.25; }
 }
 
+
+.config-field { display: grid; gap: .35rem; font-size: .9rem; font-weight: 650; color: var(--deep); margin-top: .75rem; }
+.config-field select { min-width: 0; width: 100%; min-height: 44px; padding: .4rem .55rem; border: 1px solid #a7b5a6; color: var(--ink); background: white; border-radius: 7px; font: inherit; font-weight: 400; }
+.color-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(125px,1fr)); gap: .55rem; }
+.sizes { grid-template-columns: repeat(auto-fit,minmax(min(100%, 130px),1fr)); }
+.sizes .variant-saving { color: var(--deep); font-weight: 750; }

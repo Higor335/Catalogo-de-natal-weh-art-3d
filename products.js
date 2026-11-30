@@ -12,44 +12,45 @@ const PRODUCTS = [
       {
         "label": "P",
         "cm": 7,
-        "cents": 2190
+        "cents": 1790
       },
       {
         "label": "M",
         "cm": 10,
-        "cents": 2790
+        "cents": 2290
       },
       {
         "label": "G",
         "cm": 14,
-        "cents": 3990
+        "cents": 3290
       }
-    ]
+    ],
+    "chooseColor": true
   },
   {
     "media": "./assets/14",
     "id": "conjunto-estrela-de-belem",
     "title": "Conjunto Estrela de Belém",
     "type": "Presépio",
-    "description": "Figuras de traços geométricos compõem uma cena de presépio com a Sagrada Família, os Reis Magos e um animal. Organize o conjunto na mesa ou no aparador.",
+    "description": "Kit com 8 peças impressas. Os tamanhos indicam a altura aproximada da figura mais alta.",
     "photos": [
       "Figuras do presépio em estilo geométrico"
     ],
     "sizes": [
       {
         "label": "P",
-        "cm": 7,
-        "cents": 3090
+        "cm": 6,
+        "cents": 5990
       },
       {
         "label": "M",
-        "cm": 10,
-        "cents": 4190
+        "cm": 8,
+        "cents": 7990
       },
       {
         "label": "G",
-        "cm": 15,
-        "cents": 7290
+        "cm": 10,
+        "cents": 9990
       }
     ]
   },
@@ -99,12 +100,12 @@ const PRODUCTS = [
       },
       {
         "label": "M",
-        "cm": 7,
+        "cm": 8,
         "cents": 2390
       },
       {
         "label": "G",
-        "cm": 10,
+        "cm": 11,
         "cents": 3290
       }
     ]
@@ -123,17 +124,17 @@ const PRODUCTS = [
       {
         "label": "P",
         "cm": 6,
-        "cents": 2290
+        "cents": 2790
       },
       {
         "label": "M",
         "cm": 9,
-        "cents": 2890
+        "cents": 3990
       },
       {
         "label": "G",
         "cm": 12,
-        "cents": 3890
+        "cents": 5490
       }
     ]
   },
@@ -178,20 +179,28 @@ const PRODUCTS = [
     "sizes": [
       {
         "label": "P",
-        "cm": 8,
-        "cents": 2690
+        "cm": 10,
+        "cents": 1790
       },
       {
         "label": "M",
-        "cm": 12,
-        "cents": 3590
+        "cm": 13,
+        "cents": 2290
       },
       {
         "label": "G",
-        "cm": 17,
-        "cents": 5290
+        "cm": 16,
+        "cents": 2990
+      },
+      {
+        "label": "Coleção",
+        "detail": "10, 13 e 16 cm",
+        "cents": 5500,
+        "compare": 7070,
+        "fixed": true
       }
-    ]
+    ],
+    "chooseColor": true
   },
   {
     "media": "./assets/15",
@@ -205,18 +214,18 @@ const PRODUCTS = [
     "sizes": [
       {
         "label": "P",
-        "cm": 5,
-        "cents": 1990
+        "cm": 7,
+        "cents": 2090
       },
       {
         "label": "M",
-        "cm": 8,
-        "cents": 2590
+        "cm": 9,
+        "cents": 2690
       },
       {
         "label": "G",
         "cm": 12,
-        "cents": 3790
+        "cents": 3890
       }
     ]
   },
@@ -233,20 +242,21 @@ const PRODUCTS = [
     "sizes": [
       {
         "label": "P",
-        "cm": 6,
+        "cm": 7,
         "cents": 1890
       },
       {
         "label": "M",
-        "cm": 10,
+        "cm": 9,
         "cents": 2690
       },
       {
         "label": "G",
-        "cm": 15,
-        "cents": 4290
+        "cm": 12,
+        "cents": 3000
       }
-    ]
+    ],
+    "chooseColor": true
   },
   {
     "media": "./assets/12",
@@ -259,19 +269,14 @@ const PRODUCTS = [
     ],
     "sizes": [
       {
-        "label": "P",
-        "cm": 6,
-        "cents": 2690
-      },
-      {
         "label": "M",
-        "cm": 10,
-        "cents": 3990
+        "cm": 9,
+        "cents": 4290
       },
       {
         "label": "G",
-        "cm": 14,
-        "cents": 6090
+        "cm": 12,
+        "cents": 5890
       }
     ]
   },
@@ -295,11 +300,6 @@ const PRODUCTS = [
         "label": "M",
         "cm": 9,
         "cents": 2590
-      },
-      {
-        "label": "G",
-        "cm": 13,
-        "cents": 3890
       }
     ]
   },
@@ -323,11 +323,6 @@ const PRODUCTS = [
         "label": "M",
         "cm": 8,
         "cents": 2790
-      },
-      {
-        "label": "G",
-        "cm": 11,
-        "cents": 3790
       }
     ]
   },
@@ -336,55 +331,54 @@ const PRODUCTS = [
     "id": "guardioes-da-luz-de-natal",
     "title": "Guardiões da Luz de Natal",
     "type": "Decoração de mesa",
-    "description": "As figuras de gorros alongados têm recortes que aparecem iluminados na foto. Juntas, formam uma composição para a janela ou o aparador de Natal.",
+    "description": "Escolha uma figura de aproximadamente 16 cm com uma vela LED ou o kit com as três figuras e três velas LED.",
     "photos": [
       "Figuras decorativas com recortes iluminados sobre um aparador"
     ],
     "sizes": [
       {
-        "label": "P",
-        "cm": 7,
-        "cents": 2890
+        "label": "Papai Noel com Estrela",
+        "cm": 16,
+        "cents": 4190
       },
       {
-        "label": "M",
-        "cm": 10,
-        "cents": 3790
+        "label": "Papai Noel com Árvore de Natal",
+        "cm": 16,
+        "cents": 4190
       },
       {
-        "label": "G",
-        "cm": 14,
-        "cents": 5690
+        "label": "Anão de Natal",
+        "cm": 16,
+        "cents": 3990
+      },
+      {
+        "label": "Kit com 3 Guardiões",
+        "cm": 16,
+        "cents": 10990,
+        "compare": 12370,
+        "fixed": true
       }
-    ]
+    ],
+    "optionTitle": "Escolha a figura ou o kit"
   },
   {
     "media": "./assets/24",
     "id": "diorama-presepio-de-natal",
     "title": "Diorama Presépio de Natal",
     "type": "Presépio",
-    "description": "Cena de presépio composta por peças separadas, com base e elementos decorativos.",
+    "description": "Inclui base, Maria com o Menino Jesus, José, árvore de Natal e uma vela LED. As alturas indicadas são aproximadas.",
     "photos": [
       "Diorama Presépio de Natal"
     ],
     "hasVideo": false,
     "sizes": [
       {
-        "label": "P",
-        "cm": 8,
-        "cents": 3490
-      },
-      {
-        "label": "M",
-        "cm": 12,
-        "cents": 5090
-      },
-      {
-        "label": "G",
-        "cm": 16,
-        "cents": 7590
+        "label": "Conjunto único",
+        "detail": "Figuras de 7 cm, árvore de 12 cm e base de 2 cm",
+        "cents": 6990
       }
-    ]
+    ],
+    "optionTitle": "Conjunto completo"
   },
   {
     "media": "./assets/04",
@@ -399,17 +393,17 @@ const PRODUCTS = [
       {
         "label": "P",
         "cm": 5,
-        "cents": 2090
+        "cents": 2490
       },
       {
         "label": "M",
         "cm": 8,
-        "cents": 2890
+        "cents": 3490
       },
       {
         "label": "G",
         "cm": 12,
-        "cents": 4390
+        "cents": 4990
       }
     ]
   },
@@ -439,7 +433,8 @@ const PRODUCTS = [
         "cm": 11,
         "cents": 3590
       }
-    ]
+    ],
+    "chooseColor": true
   },
   {
     "media": "./assets/31",
@@ -482,17 +477,17 @@ const PRODUCTS = [
       {
         "label": "P",
         "cm": 6,
-        "cents": 2490
+        "cents": 2790
       },
       {
         "label": "M",
         "cm": 9,
-        "cents": 3290
+        "cents": 3690
       },
       {
         "label": "G",
         "cm": 13,
-        "cents": 4890
+        "cents": 5390
       }
     ]
   },
@@ -510,17 +505,17 @@ const PRODUCTS = [
       {
         "label": "P",
         "cm": 6,
-        "cents": 2690
+        "cents": 2990
       },
       {
         "label": "M",
         "cm": 9,
-        "cents": 3490
+        "cents": 3990
       },
       {
         "label": "G",
         "cm": 13,
-        "cents": 5190
+        "cents": 5690
       }
     ]
   },
@@ -529,7 +524,7 @@ const PRODUCTS = [
     "id": "renas-natalinas-em-croche",
     "title": "Renas Natalinas em Crochê",
     "type": "Decoração de mesa",
-    "description": "Figura de alce sentada, com galhadas largas e acabamento inspirado em crochê.",
+    "description": "Escolha 1, 2 ou 3 renas do mesmo tamanho. Monte o kit com uma cor para cada rena e economize comprando 2 ou 3.",
     "photos": [
       "Três impressões da rena em verde, branco e marrom"
     ],
@@ -549,7 +544,9 @@ const PRODUCTS = [
         "cm": 11,
         "cents": 3690
       }
-    ]
+    ],
+    "chooseColor": true,
+    "pack": true
   },
   {
     "media": "./assets/27",
@@ -565,17 +562,17 @@ const PRODUCTS = [
       {
         "label": "P",
         "cm": 5,
-        "cents": 1890
+        "cents": 2190
       },
       {
         "label": "M",
         "cm": 8,
-        "cents": 2390
+        "cents": 2790
       },
       {
         "label": "G",
         "cm": 12,
-        "cents": 3690
+        "cents": 3990
       }
     ]
   },
@@ -620,17 +617,17 @@ const PRODUCTS = [
       {
         "label": "P",
         "cm": 5,
-        "cents": 2090
+        "cents": 2390
       },
       {
         "label": "M",
         "cm": 8,
-        "cents": 2790
+        "cents": 3190
       },
       {
         "label": "G",
         "cm": 12,
-        "cents": 4290
+        "cents": 4690
       }
     ]
   },
@@ -639,7 +636,7 @@ const PRODUCTS = [
     "id": "presepio-de-natal-estilo-chibi",
     "title": "Presépio de Natal em Estilo Chibi",
     "type": "Presépio",
-    "description": "Cena de presépio em estilo chibi com figuras e animais.",
+    "description": "Conjunto em estilo chibi com 8 figuras. Os tamanhos indicam a altura aproximada da figura mais alta.",
     "photos": [
       "Presépio de Natal em Estilo Chibi"
     ],
@@ -647,18 +644,18 @@ const PRODUCTS = [
     "sizes": [
       {
         "label": "P",
-        "cm": 7,
-        "cents": 3390
+        "cm": 5,
+        "cents": 6490
       },
       {
         "label": "M",
-        "cm": 10,
-        "cents": 4790
+        "cm": 7,
+        "cents": 8490
       },
       {
         "label": "G",
-        "cm": 14,
-        "cents": 7490
+        "cm": 9,
+        "cents": 10490
       }
     ]
   },
@@ -701,18 +698,18 @@ const PRODUCTS = [
     "sizes": [
       {
         "label": "P",
-        "cm": 7,
-        "cents": 2590
+        "cm": 6,
+        "cents": 3290
       },
       {
         "label": "M",
-        "cm": 10,
-        "cents": 3490
+        "cm": 9,
+        "cents": 4590
       },
       {
         "label": "G",
-        "cm": 14,
-        "cents": 5390
+        "cm": 12,
+        "cents": 6390
       }
     ]
   },
@@ -837,17 +834,17 @@ const PRODUCTS = [
       {
         "label": "P",
         "cm": 6,
-        "cents": 2590
+        "cents": 2990
       },
       {
         "label": "M",
         "cm": 9,
-        "cents": 3590
+        "cents": 4090
       },
       {
         "label": "G",
         "cm": 13,
-        "cents": 5390
+        "cents": 5890
       }
     ]
   },
