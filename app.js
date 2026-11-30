@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 
 const PHONE = '5567998325268';
 const KEY = 'wehart-decorativos-cart-v1';
@@ -18,7 +18,7 @@ function restore(raw) {
     if (!Array.isArray(entries)) return [];
     return entries.filter(({id, size, quantity}) => {
       const product = products.get(id);
-      return product && !product.status && product.sizes.some(option => option.label === size)
+      return product && product.sizes.some(option => option.label === size)
         && Number.isInteger(quantity) && quantity > 0 && quantity <= 99;
     });
   } catch {
@@ -65,13 +65,17 @@ function redrawCart() {
     </li>`;
   }).join('');
   const next = [...TIERS].reverse().find(([minimum]) => current.count < minimum);
-  $('cart-package').textContent = current.count
-    ? 'Subtotal ' + money(current.subtotal) + ' · ' + (current.percent ? 'Desconto de ' + current.percent + '% (' + money(current.discount) + ')' : 'Sem desconto')
-    : 'Seu carrinho está vazio.';
-  $('cart-price-note').hidden = !current.count || !next;
-  $('cart-price-note').textContent = next && current.count
-    ? 'Adicione mais ' + countLabel(next[0] - current.count) + ' para ter ' + next[1] + '% de desconto.'
-    : '';
+  $('cart-subtotal').textContent = money(current.subtotal);
+  $('cart-savings').hidden = !current.discount;
+  $('cart-discount-label').textContent = 'Desconto do kit (' + current.percent + '%)';
+  $('cart-discount').textContent = '− ' + money(current.discount);
+  const savings = current.discount ? 'Você já economiza ' + money(current.discount) + '. ' : '';
+  const missing = next ? next[0] - current.count : 0;
+  $('cart-price-note').textContent = current.count
+    ? savings + (next
+      ? (missing === 1 ? 'Mais 1 peça libera ' : 'Mais ' + countLabel(missing) + ' liberam ') + next[1] + '% no total das peças.'
+      : 'Você atingiu o maior desconto do kit!')
+    : 'Escolha seus decorativos. A partir de 3 peças, o total ganha 5% de desconto.';
   $('cart-total').textContent = money(current.total);
   $('checkout').disabled = !current.count;
 }
@@ -80,11 +84,24 @@ function showCart() {
   if (!cart.open) cart.showModal();
 }
 
+const groups = ['Todos', 'Presépios', 'Articulados', 'Outros decorativos'];
+let activeGroup = groups[0];
+const search = $('product-search');
+const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+function groupFor(product) {
+  if (product.type === 'Presépio') return groups[1];
+  if (normalize(product.type).includes('articulado') || normalize(product.title).includes('articulad')) return groups[2];
+  return groups[3];
+}
+
 function renderCatalog() {
-  $('model-count').textContent = PRODUCTS.length + ' modelos';
-  $('discount-terms').textContent = [...TIERS].reverse()
-    .map(([quantity, percent]) => quantity + '+ peças: ' + percent + '%').join(' · ');
-  grid.innerHTML = PRODUCTS.map((product, index) => `
+  const query = normalize(search.value.trim());
+  const matches = PRODUCTS.filter(product =>
+    (activeGroup === groups[0] || groupFor(product) === activeGroup)
+    && normalize(product.title + ' ' + product.type).includes(query));
+  $('model-count').textContent = matches.length + (matches.length === 1 ? ' decorativo' : ' decorativos');
+  grid.innerHTML = matches.map((product, index) => `
     <article class="card">
       <a class="card-photo" href="#modelo/${product.id}" aria-label="Ver ${product.title}">
         <img src="${product.media}/capa.webp" alt="${product.photos[0]}" loading="${index < 3 ? 'eager' : 'lazy'}" decoding="async">
@@ -92,10 +109,10 @@ function renderCatalog() {
       <div class="card-content">
         <p class="eyebrow">${product.type}</p>
         <h3>${product.title}</h3>
-        <p class="card-cost">${product.status ? 'Em exposição' : 'A partir de ' + money(product.sizes[0].cents)}</p>
-        <a class="button outline card-link" href="#modelo/${product.id}">${product.status ? 'Ver detalhes' : 'Escolher tamanho'}</a>
+        <p class="card-cost">A partir de <strong>${money(product.sizes[0].cents)}</strong></p>
+        <a class="button outline card-link" href="#modelo/${product.id}">Ver tamanhos e detalhes</a>
       </div>
-    </article>`).join('');
+    </article>`).join('') || '<p class="empty-results">Nenhum decorativo encontrado. Tente outro nome ou categoria.</p>';
 }
 
 function renderDetail(product) {
@@ -114,16 +131,14 @@ function renderDetail(product) {
         <p class="description">${product.description}</p>
         <p class="digital">Peça física impressa em PLA. Altura aproximada da peça ou do elemento mais alto do conjunto.</p>
         <form id="piece-form">
-          <fieldset ${product.status ? 'disabled' : ''}>
-            <legend>${product.status ? 'Tamanhos de referência' : 'Escolha o tamanho'}</legend>
+          <fieldset>
+            <legend>Escolha o tamanho</legend>
             <div class="sizes">${product.sizes.map((size, index) => `
               <label><input type="radio" name="size" value="${size.label}" ${index === 0 ? 'checked' : ''}>
               <span><strong>${size.label} · ${size.cm} cm</strong><small>${money(size.cents)}</small></span></label>`).join('')}</div>
           </fieldset>
-          ${product.status
-            ? `<p class="availability">${product.status} · Preços de referência</p>`
-            : `<div class="detail-actions"><button type="submit" class="button primary">Adicionar ao carrinho</button></div>
-            <p>As fotos ilustram as formas e as cores. A pintura e os detalhes são combinados no pedido.</p>`}
+          <div class="detail-actions"><button type="submit" class="button primary">Adicionar ao carrinho</button></div>
+          <p>As fotos ilustram as formas e as cores. A pintura e os detalhes são combinados no pedido.</p>
         </form>
         ${product.hasVideo === false ? '' : `<section class="video-block" aria-labelledby="video-title">
           <h2 id="video-title">Vídeo demonstrativo</h2>
@@ -131,7 +146,7 @@ function renderDetail(product) {
         </section>`}
       </div>
     </div>`;
-  if (!product.status) $('piece-form').addEventListener('submit', event => {
+  $('piece-form').addEventListener('submit', event => {
     event.preventDefault();
     const size = new FormData(event.currentTarget).get('size');
     const existing = selected.find(item => item.id === product.id && item.size === size);
@@ -174,6 +189,11 @@ function route(focus) {
 $('open-cart').addEventListener('click', showCart);
 $('floating-cart').addEventListener('click', showCart);
 $('close-cart').addEventListener('click', () => cart.close());
+$('continue-shopping').addEventListener('click', () => {
+  cart.close();
+  if (location.hash === '#modelos') $('models-title').focus();
+  else location.hash = '#modelos';
+});
 cart.addEventListener('click', event => {
   if (event.target === cart && event.clientX < cart.getBoundingClientRect().left) cart.close();
 });
@@ -215,6 +235,19 @@ window.addEventListener('storage', event => {
   selected = restore(event.newValue);
   redrawCart();
 });
+$('discount-terms').innerHTML = [...TIERS].reverse().map(([minimum, percent]) => `
+  <li><span>A partir de ${minimum} peças</span><strong>${percent}%</strong><span>de desconto</span></li>`).join('');
+$('categories').innerHTML = groups.map(group =>
+  `<button type="button" aria-pressed="${group === activeGroup}">${group}</button>`).join('');
+$('categories').addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  activeGroup = button.textContent;
+  $('categories').querySelectorAll('button').forEach(item =>
+    item.setAttribute('aria-pressed', String(item === button)));
+  renderCatalog();
+});
+search.addEventListener('input', renderCatalog);
 renderCatalog();
 route(false);
 redrawCart();

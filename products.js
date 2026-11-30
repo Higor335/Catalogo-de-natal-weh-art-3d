@@ -8,7 +8,6 @@ const PRODUCTS = [
     "photos": [
       "Árvore de Natal em Crochê"
     ],
-    "status": "Exclusividade em vigor",
     "sizes": [
       {
         "label": "P",
@@ -36,7 +35,6 @@ const PRODUCTS = [
     "photos": [
       "Figuras do presépio em estilo geométrico"
     ],
-    "status": "Pedido pendente de confirmação da licença",
     "sizes": [
       {
         "label": "P",
@@ -121,7 +119,6 @@ const PRODUCTS = [
       "Cabana Estrelada para Árvore e Mesa",
       "Versão para pendurar na árvore"
     ],
-    "status": "Exclusividade em vigor",
     "sizes": [
       {
         "label": "P",
@@ -205,7 +202,6 @@ const PRODUCTS = [
     "photos": [
       "Gnomo com gorro vermelho e barba branca"
     ],
-    "status": "Pedido pendente de confirmação da licença",
     "sizes": [
       {
         "label": "P",
@@ -261,7 +257,6 @@ const PRODUCTS = [
     "photos": [
       "Maria, José e Bebê Jesus com rostos lisos e mantos texturizados"
     ],
-    "status": "Pedido pendente de confirmação da licença",
     "sizes": [
       {
         "label": "P",
@@ -345,7 +340,6 @@ const PRODUCTS = [
     "photos": [
       "Figuras decorativas com recortes iluminados sobre um aparador"
     ],
-    "status": "Pedido pendente de confirmação da licença",
     "sizes": [
       {
         "label": "P",
@@ -484,7 +478,6 @@ const PRODUCTS = [
     "photos": [
       "Papai Noel com textura de crochê, barba branca e botas pretas"
     ],
-    "status": "Pedido pendente de confirmação da licença",
     "sizes": [
       {
         "label": "P",
@@ -540,7 +533,6 @@ const PRODUCTS = [
     "photos": [
       "Três impressões da rena em verde, branco e marrom"
     ],
-    "status": "Pedido indisponível por licença",
     "sizes": [
       {
         "label": "P",
@@ -624,7 +616,6 @@ const PRODUCTS = [
     "photos": [
       "Rena sentada com nariz vermelho, cachecol e textura de crochê"
     ],
-    "status": "Pedido indisponível por licença",
     "sizes": [
       {
         "label": "P",
@@ -680,7 +671,6 @@ const PRODUCTS = [
     "photos": [
       "Bebê Jesus em Crochê"
     ],
-    "status": "Exclusividade em vigor",
     "sizes": [
       {
         "label": "P",
@@ -708,7 +698,6 @@ const PRODUCTS = [
     "photos": [
       "Decorativo de Mesa Feliz Natal"
     ],
-    "status": "Exclusividade em vigor",
     "sizes": [
       {
         "label": "P",
@@ -736,7 +725,6 @@ const PRODUCTS = [
     "photos": [
       "Enfeite de Mesa Sagrada Família"
     ],
-    "status": "Exclusividade em vigor",
     "sizes": [
       {
         "label": "P",
@@ -764,7 +752,6 @@ const PRODUCTS = [
     "photos": [
       "Jesus em Crochê"
     ],
-    "status": "Exclusividade em vigor",
     "sizes": [
       {
         "label": "P",
@@ -792,7 +779,6 @@ const PRODUCTS = [
     "photos": [
       "Presépio de Mesa em Estilo Moderno"
     ],
-    "status": "Exclusividade em vigor",
     "sizes": [
       {
         "label": "P",
@@ -820,7 +806,6 @@ const PRODUCTS = [
     "photos": [
       "Presépio de Natal em Crochê"
     ],
-    "status": "Exclusividade em vigor",
     "sizes": [
       {
         "label": "P",
@@ -848,7 +833,6 @@ const PRODUCTS = [
     "photos": [
       "Sagrada Família em Estilo Chibi"
     ],
-    "status": "Exclusividade em vigor",
     "sizes": [
       {
         "label": "P",
@@ -876,7 +860,6 @@ const PRODUCTS = [
     "photos": [
       "Biscoito de Gengibre Natalino"
     ],
-    "status": "Exclusividade em vigor",
     "sizes": [
       {
         "label": "P",
