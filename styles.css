@@ -20,7 +20,7 @@
 [hidden] { display: none !important; }
 body { margin: 0; line-height: 1.55; }
 body:has(dialog[open]) { overflow: hidden; }
-img, video { display: block; width: 100%; }
+img { display: block; width: 100%; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; }
 button { font: inherit; cursor: pointer; }
@@ -107,18 +107,15 @@ body:has(.floating-cart:not([hidden])) .footer { padding-bottom: 4.75rem; }
 
 #detail-view { padding-block: 1.75rem 4rem; }
 .back { display: inline-block; margin-bottom: 1.1rem; }
-.detail-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.4rem, 5vw, 4.5rem); }
+.detail-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 4vw, 3.5rem); grid-template-areas: 'gallery heading' 'gallery purchase'; grid-template-rows: auto 1fr; align-items: start; }
 .main-photo { border-radius: 8px; overflow: hidden; background: var(--wash); }
 .main-photo img { max-height: 655px; object-fit: contain; }
 .thumbs { margin-top: .85rem; display: flex; gap: .7rem; }
 .thumbs button { padding: 2px; width: 82px; border-radius: 5px; border: 2px solid transparent; background: transparent; }
 .thumbs button[aria-pressed="true"] { border-color: var(--pine); }
 .thumbs img { aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
-.detail-copy h1 { margin-block: .45rem .9rem; font-size: clamp(2.1rem, 4.7vw, 4rem); color: var(--deep); letter-spacing: -.045em; }
+.product-heading h1 { margin-block: .45rem .9rem; font-size: clamp(2.1rem, 4.7vw, 4rem); color: var(--deep); letter-spacing: -.045em; }
 .description { max-width: 55ch; }
-.detail-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 1.1rem 1.6rem; }
-.video-block h2 { font-size: 1.4rem; margin-bottom: .6rem; }
-.video-block video { aspect-ratio: 16 / 9; background: var(--deep); border-radius: 6px; object-fit: contain; }
 .footer { border-top: 1px solid var(--border); color: var(--deep); }
 .footer .shell { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-block: 1.5rem; }
 .footer span { color: var(--muted); font-size: .85rem; }
@@ -155,9 +152,8 @@ progress { width: 100%; height: .55rem; accent-color: var(--pine); }
   .brand span { font-size: .75rem; margin-top: .22rem; }
   .hero { grid-template-columns: 1fr; margin-top: 1rem; }
   .hero-photo { height: min(75vw, 310px); }
-  .detail-layout { grid-template-columns: 1fr; }
+  .detail-layout { grid-template-columns: 1fr; grid-template-areas: 'heading' 'gallery' 'purchase'; }
   .catalog { padding-block: 2.4rem; }
-  .detail-actions .button { flex: 1; }
 }
 @media (max-width: 470px) {
   .grid { grid-template-columns: 1fr; }
@@ -172,14 +168,14 @@ progress { width: 100%; height: .55rem; accent-color: var(--pine); }
 .card-content .card-link { margin-top: auto; border-radius: 8px; }
 .card:hover { border-color: #a7b5a6; }
 .card-cost strong { color: var(--deep); }
-#piece-form { margin-block: 1rem 1.5rem; }
+#piece-form { border: 1px solid var(--border); border-radius: 14px; padding: clamp(.85rem, 3vw, 1.35rem); background: white; }
 #piece-form fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 #piece-form legend { margin-bottom: .5rem; font-weight: 650; }
 .sizes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .45rem; }
 .sizes label { display: block; cursor: pointer; min-width: 0; }
 .sizes input { position: absolute; opacity: 0; }
-.sizes span { display: grid; gap: .22rem; height: 100%; border: 1px solid var(--border); padding: .65rem .4rem; text-align: center; border-radius: 5px; background: white; }
-.sizes input:checked + span { border-color: var(--pine); background: #edf1ea; }
+.sizes .size-card { display: grid; gap: .22rem; height: 100%; border: 1px solid var(--border); padding: .65rem .4rem; text-align: center; border-radius: 5px; background: white; }
+.sizes input:checked + span { border-color: var(--pine); background: #edf1ea; box-shadow: inset 0 0 0 1px var(--pine); }
 .sizes input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
 .sizes small { color: var(--pine); }
 .availability { margin-top: .75rem; color: var(--muted); }
@@ -233,5 +229,24 @@ progress { width: 100%; height: .55rem; accent-color: var(--pine); }
 .config-field { display: grid; gap: .35rem; font-size: .9rem; font-weight: 650; color: var(--deep); margin-top: .75rem; }
 .config-field select { min-width: 0; width: 100%; min-height: 44px; padding: .4rem .55rem; border: 1px solid #a7b5a6; color: var(--ink); background: white; border-radius: 7px; font: inherit; font-weight: 400; }
 .color-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(125px,1fr)); gap: .55rem; }
-.sizes { grid-template-columns: repeat(auto-fit,minmax(min(100%, 130px),1fr)); }
+.sizes { grid-template-columns: repeat(auto-fit,minmax(min(100%, 112px),1fr)); }
 .sizes .variant-saving { color: var(--deep); font-weight: 750; }
+
+.product-heading { grid-area: heading; }
+.gallery { grid-area: gallery; min-width: 0; }
+.detail-copy { grid-area: purchase; min-width: 0; }
+.product-heading h1 { font-size: clamp(1.95rem, 4vw, 3.5rem); margin-bottom: .6rem; }
+.product-heading .description { color: var(--muted); }
+.main-photo { border: 1px solid var(--border); border-radius: 14px; }
+.sizes .size-card { align-content: start; gap: .25rem; padding: .75rem .45rem; }
+.size-name { font-size: .875rem; font-weight: 650; line-height: 1.25; }
+.size-measure { color: var(--muted); font-size: .875rem; }
+.size-price { color: var(--deep); font-size: 1rem; margin-top: .15rem; }
+.product-order { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .7rem; border-top: 1px solid var(--border); margin-top: 1rem; padding-top: .85rem; }
+.option-summary { display: grid; gap: .1rem; color: var(--muted); font-size: .875rem; }
+.option-summary strong { color: var(--deep); font-size: 1.45rem; line-height: 1.18; }
+.product-note { margin-top: .85rem; color: var(--muted); font-size: .875rem; }
+.product-note strong { display: block; color: var(--deep); }
+@media (max-width: 400px) {
+  .product-order button { width: 100%; }
+}

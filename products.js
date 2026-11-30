@@ -24,8 +24,7 @@ const PRODUCTS = [
         "cm": 14,
         "cents": 3290
       }
-    ],
-    "chooseColor": true
+    ]
   },
   {
     "media": "./assets/14",
@@ -63,7 +62,6 @@ const PRODUCTS = [
     "photos": [
       "Anjo em Crochê"
     ],
-    "hasVideo": false,
     "sizes": [
       {
         "label": "P",
@@ -147,7 +145,6 @@ const PRODUCTS = [
     "photos": [
       "Anão de Natal"
     ],
-    "hasVideo": false,
     "sizes": [
       {
         "label": "P",
@@ -175,7 +172,6 @@ const PRODUCTS = [
     "photos": [
       "Quebra-Nozes"
     ],
-    "hasVideo": false,
     "sizes": [
       {
         "label": "P",
@@ -238,7 +234,6 @@ const PRODUCTS = [
     "photos": [
       "Árvore de Natal Articulada"
     ],
-    "hasVideo": false,
     "sizes": [
       {
         "label": "P",
@@ -289,7 +284,6 @@ const PRODUCTS = [
     "photos": [
       "Boneco de Neve Articulado"
     ],
-    "hasVideo": false,
     "sizes": [
       {
         "label": "P",
@@ -312,7 +306,6 @@ const PRODUCTS = [
     "photos": [
       "Rena Articulada em Crochê"
     ],
-    "hasVideo": false,
     "sizes": [
       {
         "label": "P",
@@ -370,7 +363,6 @@ const PRODUCTS = [
     "photos": [
       "Diorama Presépio de Natal"
     ],
-    "hasVideo": false,
     "sizes": [
       {
         "label": "Conjunto único",
@@ -416,7 +408,6 @@ const PRODUCTS = [
     "photos": [
       "Gato em Crochê"
     ],
-    "hasVideo": false,
     "sizes": [
       {
         "label": "P",
@@ -445,7 +436,6 @@ const PRODUCTS = [
     "photos": [
       "Sapo de Natal"
     ],
-    "hasVideo": false,
     "sizes": [
       {
         "label": "P",
@@ -500,7 +490,6 @@ const PRODUCTS = [
     "photos": [
       "Mamãe Noel em Crochê"
     ],
-    "hasVideo": false,
     "sizes": [
       {
         "label": "P",
@@ -557,7 +546,6 @@ const PRODUCTS = [
     "photos": [
       "Pinguim em Crochê"
     ],
-    "hasVideo": false,
     "sizes": [
       {
         "label": "P",
@@ -585,7 +573,6 @@ const PRODUCTS = [
     "photos": [
       "Urso em Crochê"
     ],
-    "hasVideo": false,
     "sizes": [
       {
         "label": "P",
@@ -640,7 +627,6 @@ const PRODUCTS = [
     "photos": [
       "Presépio de Natal em Estilo Chibi"
     ],
-    "hasVideo": false,
     "sizes": [
       {
         "label": "P",

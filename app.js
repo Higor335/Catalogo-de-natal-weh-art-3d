@@ -143,6 +143,11 @@ function renderDetail(product) {
   detail.innerHTML = `
     <a class="back details-link" href="#modelos">Voltar ao catálogo</a>
     <div class="detail-layout">
+      <header class="product-heading">
+        <p class="eyebrow">${product.type}</p>
+        <h1 id="detail-title" tabindex="-1">${product.title}</h1>
+        <p class="description">${product.description}</p>
+      </header>
       <section class="gallery" aria-label="Galeria de ${product.title}">
         <figure class="main-photo"><img id="active-photo" src="${product.media}/foto-1.webp" alt="${product.photos[0]}"></figure>
         ${product.photos.length > 1 ? `<div class="thumbs" role="group" aria-label="Fotos do produto">
@@ -150,28 +155,25 @@ function renderDetail(product) {
         </div>` : ''}
       </section>
       <div class="detail-copy">
-        <p class="eyebrow">${product.type}</p>
-        <h1 id="detail-title" tabindex="-1">${product.title}</h1>
-        <p class="description">${product.description}</p>
-        <p class="digital">Peça física impressa em PLA. Altura aproximada da peça ou do elemento mais alto do conjunto.</p>
         <form id="piece-form">
           <fieldset>
             <legend>${product.optionTitle ?? 'Escolha o tamanho'}</legend>
             <div class="sizes">${product.sizes.map((size, index) => `
               <label><input type="radio" name="size" value="${size.label}" ${index === 0 ? 'checked' : ''}>
-              <span><strong>${titleOf(size)}</strong><small>${money(size.cents)}</small>
+              <span class="size-card"><span class="size-name">${({P:'Pequeno', M:'Médio', G:'Grande'})[size.label] ?? size.label}</span>
+              <span class="size-measure">${measure(size)}</span><strong class="size-price">${money(size.cents)}</strong>
               ${size.compare ? `<small class="variant-saving">Economize ${Math.round(100 * (size.compare - size.cents) / size.compare)}%</small>` : ''}</span></label>`).join('')}</div>
           </fieldset>
           ${product.pack ? `<label class="config-field">Quantidade de renas
             <select name="pack"><option value="1">1 rena</option><option value="2">2 renas · 8% de desconto</option><option value="3">3 renas · 12% de desconto</option></select></label>` : ''}
           ${product.chooseColor ? '<div id="color-options" class="color-options"></div>' : ''}
-          <div class="detail-actions"><button type="submit" class="button primary">Adicionar · <span id="option-total"></span></button></div>
-          <p>As fotos ilustram as formas e as cores. A pintura e os detalhes são combinados no pedido.</p>
+          <div class="product-order">
+            <p class="option-summary"><span>Valor da opção</span><strong id="option-total" aria-live="polite"></strong></p>
+            <button type="submit" class="button primary">Adicionar ao carrinho</button>
+          </div>
         </form>
-        ${product.hasVideo === false ? '' : `<section class="video-block" aria-labelledby="video-title">
-          <h2 id="video-title">Vídeo demonstrativo</h2>
-          <video src="${product.media}/demo.mp4" poster="${product.media}/capa.webp" controls muted playsinline preload="none" aria-label="Vídeo de ${product.title}"></video>
-        </section>`}
+        <p class="product-note"><strong>Impresso sob encomenda em PLA</strong>
+        Medidas aproximadas. As imagens são ilustrativas. O acabamento e o prazo são combinados pelo WhatsApp.</p>
       </div>
     </div>`;
   const form = $('piece-form');
