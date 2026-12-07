@@ -820,17 +820,17 @@ const PRODUCTS = [
       {
         "label": "P",
         "cm": 6,
-        "cents": 6490
+        "cents": 4000
       },
       {
         "label": "M",
         "cm": 9,
-        "cents": 8990
+        "cents": 7500
       },
       {
         "label": "G",
         "cm": 13,
-        "cents": 11990
+        "cents": 9990
       }
     ]
   },
