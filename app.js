@@ -14,7 +14,9 @@ const money = cents => (cents / 100).toLocaleString('pt-BR', {style: 'currency',
 const countLabel = n => n + (n === 1 ? ' peça' : ' peças');
 const lineKey = ({id, size, pack, colors}) => [id, size, pack, ...colors].join(':');
 const measure = variant => variant.detail ?? variant.cm + ' cm';
-const titleOf = variant => variant.label + ' · ' + measure(variant);
+const SIZE_NAMES = {P: 'Essencial', M: 'Padrão', G: 'Grande'};
+const sizeName = variant => SIZE_NAMES[variant.label] ?? variant.label;
+const titleOf = variant => sizeName(variant) + ' · ' + measure(variant);
 const packPrice = (unit, pack) => Math.round(unit * pack * (100 - PACK_DISCOUNTS[pack]) / 100);
 
 function linePrice(variant, pack) {
@@ -82,10 +84,10 @@ function redrawCart() {
     return `<li>
       <img src="${product.media}/capa.webp" alt="" width="52" height="52">
       <div><p>${product.title}</p><small>${lineDetails(item)} · ${money(cents)} por opção</small>
-      <div class="stepper"><button type="button" class="button outline" data-change="-1" data-line="${key}" aria-label="Diminuir ${product.title}, tamanho ${variant.label}">−</button>
+      <div class="stepper"><button type="button" class="button outline" data-change="-1" data-line="${key}" aria-label="Diminuir ${product.title}, opção ${sizeName(variant)}">−</button>
       <output aria-label="Quantidade">${quantity}</output>
-      <button type="button" class="button outline" data-change="1" data-line="${key}" aria-label="Aumentar ${product.title}, tamanho ${variant.label}" ${quantity === 99 ? 'disabled' : ''}>+</button></div></div>
-      <button class="button outline close" type="button" data-change="remove" data-line="${key}" aria-label="Remover ${product.title}, tamanho ${variant.label}">×</button>
+      <button type="button" class="button outline" data-change="1" data-line="${key}" aria-label="Aumentar ${product.title}, opção ${sizeName(variant)}" ${quantity === 99 ? 'disabled' : ''}>+</button></div></div>
+      <button class="button outline close" type="button" data-change="remove" data-line="${key}" aria-label="Remover ${product.title}, opção ${sizeName(variant)}">×</button>
     </li>`;
   }).join('');
   const next = [...TIERS].reverse().find(([minimum]) => current.qualifying < minimum);
@@ -168,7 +170,7 @@ function renderDetail(product) {
             <legend>${product.optionTitle ?? 'Escolha o tamanho'}</legend>
             <div class="sizes">${product.sizes.map((size, index) => `
               <label><input type="radio" name="size" value="${size.label}" ${index === 0 ? 'checked' : ''}>
-              <span class="size-card"><span class="size-name">${({P:'Pequeno', M:'Médio', G:'Grande'})[size.label] ?? size.label}</span>
+              <span class="size-card"><span class="size-name">${sizeName(size)}</span>
               <span class="size-measure">${measure(size)}</span><strong class="size-price">${money(size.cents)}</strong>
               ${size.compare ? `<small class="variant-saving">Economize ${Math.round(100 * (size.compare - size.cents) / size.compare)}%</small>` : ''}</span></label>`).join('')}</div>
           </fieldset>
